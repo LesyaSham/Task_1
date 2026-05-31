@@ -1,6 +1,5 @@
 package praktikum;
 
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -23,14 +22,14 @@ class BunTest {
 
     @ParameterizedTest
     @MethodSource("getBunTestData")
-    public void getName_VariousTestData_ReturnsCorrectName(String name, float price) {
+    void getName_VariousTestData_ReturnsCorrectName(String name, float price) {
         Bun bun = new Bun(name, price);
         assertEquals(name, bun.getName(), "Метод getName вернул некорректное имя булочки");
     }
 
     @ParameterizedTest
     @MethodSource("getBunTestData")
-    public void getPrice_VariousTestData_ReturnsCorrectPrice(String name, float price) {
+    void getPrice_VariousTestData_ReturnsCorrectPrice(String name, float price) {
         Bun bun = new Bun(name, price);
         assertEquals(price, bun.getPrice(), 0.001f, "Метод getPrice вернул некорректную цену булочки");
     }
